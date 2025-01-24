@@ -7,15 +7,10 @@ use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
-    /**
-     * A basic test example.
-     *
-     * @return void
-     */
+
     public function test_example()
     {
-        $response = $this->get('/');
-
+        $response = $this->get('/some-endpoint');
         $response->assertStatus(200);
     }
 }
