@@ -138,9 +138,7 @@ body {
 
 .tab-link.active {
     color: red;
-    /* アクティブ時の文字色 */
     font-weight: bold;
-    /* 強調表示 */
 }
 /*
 .tab-link {

@@ -16,7 +16,9 @@
     <header class="header">
         <div class="container">
             <div class="logo">
-                <img src="{{ asset('images/logo.svg') }}" alt="Logo">
+                <a href="{{ route('index') }}">
+                    <img src="{{ asset('img/logo.svg') }}" alt="Logo">
+                </a>
             </div>
             <form class="search-form" action="{{ route('mylist') }}" method="GET">
                 <input type="text" name="search" placeholder="なにをお探しですか？" value="{{ request('search') }}">
