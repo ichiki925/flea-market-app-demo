@@ -11,10 +11,11 @@ use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\SellController;
 use App\Http\Controllers\ChatController;
 use App\Http\Controllers\RatingController;
+use App\Http\Controllers\DemoAuthController;
 
 
 
-
+Route::get('/demo/login', [DemoAuthController::class, 'demoLogin'])->name('demo.login');
 
 Route::get('/', [ItemController::class, 'redirectTop'])->name('index');
 Route::get('/item/{id}', [ItemController::class, 'show'])->name('item.detail');

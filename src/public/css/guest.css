@@ -79,6 +79,7 @@ body {
     color: #fff;
     background-color: #000;
     border: none;
+    cursor: pointer;
 }
 
 .nav a {
@@ -96,30 +97,22 @@ body {
     text-align: center;
 }
 
-@media (max-width: 850px) and (min-width: 768px) {
-    .header .logo img {
-        max-height: 23px;
-        height: auto;
-        max-width: 100%;
-    }
-
+/* タブレット用 */
+@media (max-width: 1024px) and (min-width: 768px) {
     .header {
-        flex-direction: row;
         height: auto;
         padding: 5px;
     }
 
-    .container {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
+    .header .logo img {
+        max-height: 23px;
     }
 
     .search-form input {
         width: 100%;
     }
 
-    .nav {
+    .header .nav {
         justify-content: flex-end;
         gap: 10px;
     }
@@ -135,5 +128,58 @@ body {
     .nav .sell-btn {
         padding: 5px 8px;
         font-size: 13px;
+    }
+}
+
+/* スマホ用 */
+@media (max-width: 767px) {
+    .header {
+        height: auto;
+        padding: 10px;
+    }
+
+    .header .container {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .header .logo {
+        flex: none;
+        width: 100%;
+        text-align: center;
+    }
+
+    .header .logo img {
+        max-height: 25px;
+    }
+
+    .header .search-form {
+        flex: none;
+        width: 100%;
+    }
+
+    .search-form input {
+        font-size: 14px;
+        padding: 6px;
+    }
+
+    .header .nav {
+        flex: none;
+        width: 100%;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    #logout-form button {
+        font-size: 14px;
+    }
+
+    .nav a {
+        font-size: 14px;
+    }
+
+    .nav .sell-btn {
+        padding: 4px 12px;
+        font-size: 14px;
     }
 }

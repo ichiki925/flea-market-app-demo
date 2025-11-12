@@ -29,8 +29,28 @@
                     @endif
                 </div>
 
-                <button type="submit" class="btn-submit">ログインする</button>
-            </form>
+                <button type="submit" class="btn-submit">ログイン</button>
+                </form>
+
+                @if(config('app.demo_mode', false))
+                    <div class="divider-or">
+                        <span>または</span>
+                    </div>
+
+                    {{-- デモログインセクション --}}
+                    <div class="demo-login-section">
+                        <h2 class="demo-login-title">デモアカウント</h2>
+                        <a href="{{ route('demo.login') }}" class="btn-demo">
+                            <i class="fas fa-user-check"></i>
+                            <span>かんたんログイン</span>
+                        </a>
+                        <p class="demo-note">
+                            ※ デモ用アカウントで自動ログインします<br>
+                            メールアドレスやパスワードの入力は不要です
+                        </p>
+                    </div>
+                @endif
+
             <p class="link-to-register"><a href="{{ route('register') }}">会員登録はこちら</a></p>
         </div>
     </main>

@@ -11,17 +11,21 @@
             @csrf
             <section>
                 <label for="item-image">商品画像</label>
-                <div class="image-upload">
-                    <label for="item-image" class="custom-file-label">画像を選択する</label>
-                    <input type="file" id="item-image" name="img_url" class="custom-file-input">
-                    <img class="preview-image" src="{{ isset($item->img_url) ? asset('storage/' . $item->img_url) : asset('images/default.png') }}" alt="商品画像">
-
-                </div>
-                @error('img_url')
-                <p class="error">{{ $message }}</p>
-                @enderror
+                @if(!config('app.demo_mode'))
+                    <!-- 通常モード：画像アップロード欄を表示 -->
+                    <div class="image-upload">
+                        <label for="item-image" class="custom-file-label">画像を選択する</label>
+                        <input type="file" id="item-image" name="img_url" class="custom-file-input">
+                        <img class="preview-image" src="{{ isset($item->img_url) ? asset('storage/' . $item->img_url) : asset('images/default.png') }}" alt="商品画像">
+                    </div>
+                    @error('img_url')
+                    <p class="error">{{ $message }}</p>
+                    @enderror
+                @else
+                    <!-- 体験版モード：メッセージを表示 -->
+                    <p class="demo-notice">※体験版では画像アップロード機能は利用できません</p>
+                @endif
             </section>
-
 
 
             <section>
