@@ -97,7 +97,7 @@ body {
     text-align: center;
 }
 
-@media (max-width: 850px) and (min-width: 768px) {
+@media (max-width: 1024px) and (min-width: 768px) {
     .header .logo img {
             max-height: 23px;
             height: auto;
@@ -152,9 +152,7 @@ body {
     #logout-form button,
     .header .nav .sell-btn {
         white-space: nowrap;
-        /* ← 日本語でも1行固定 */
         display: inline-flex;
-        /* ボタン高さを揃える */
         align-items: center;
     }
 
@@ -182,7 +180,6 @@ body {
     .header .container {
         display: grid;
         grid-template-columns: 1fr auto;
-        /* 左ロゴ / 右ナビ */
         grid-template-areas:
             "logo nav"
             "search search";
@@ -198,6 +195,7 @@ body {
         grid-area: nav;
         display: flex;
         gap: 8px;
+        align-items: center;
     }
 
     .header .search-form {
@@ -217,10 +215,15 @@ body {
     .header .nav a,
     #logout-form button {
         font-size: 12px;
+        line-height: 1.2;
+        display: flex;
+        align-items: center;
     }
 
     .header .nav .sell-btn {
         padding: 4px 10px;
         font-size: 12px;
+        display: flex;
+        align-items: center;
     }
 }

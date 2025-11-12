@@ -63,7 +63,7 @@
                         @endif
                             <div class="item-image">
                                 <img src="{{ asset('storage/' . $item->img_url) }}" alt="{{ $item->name }}" loading="lazy">
-                                @if(in_array($item->status, ['sold', 'trading']))
+                                @if($item->status === 'sold')
                                     <div class="item-status">Sold</div>
                                 @endif
                                 @if ($tab === 'trading' && !empty($unreadCounts[$item->id]) && $unreadCounts[$item->id] > 0)

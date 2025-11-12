@@ -24,8 +24,7 @@ class DatabaseSeeder extends Seeder
             CategorySeeder::class,
             ItemSeeder::class,
             CategoryItemSeeder::class,
+            DemoDataSeeder::class,
         ]);
-
-
     }
 }

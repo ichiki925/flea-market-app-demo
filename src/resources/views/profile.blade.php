@@ -14,11 +14,15 @@
         @endif
 
         <div class="profile-image">
-                <img id="profile-preview" class="profile-preview" src="{{ optional($user->profile)->img_url ? asset('storage/' . $user->profile->img_url) : asset('images/default-placeholder.png') }}" alt="プロフィール画像">
-            <label for="profile_image" class="file-label">
-                画像を選択する
-                <input type="file" name="profile_image" id="profile_image" accept=".jpeg,.jpg,.png">
-            </label>
+            <img id="profile-preview" class="profile-preview" src="{{ optional($user->profile)->img_url ? asset('storage/' . $user->profile->img_url) : asset('images/default-placeholder.png') }}" alt="プロフィール画像">
+            @if(!config('app.demo_mode'))
+                <label for="profile_image" class="file-label">
+                    画像を選択する
+                    <input type="file" name="profile_image" id="profile_image" accept=".jpeg,.jpg,.png">
+                </label>
+            @else
+                <p class="demo-notice">※体験版ではプロフィール画像の<br>アップロードは利用できません</p>
+            @endif
         </div>
 
 
@@ -58,6 +62,7 @@
     </form>
 </div>
 
+@if(!config('app.demo_mode'))
 <script>
     document.getElementById('profile_image').addEventListener('change', function(event) {
         const file = event.target.files[0];
@@ -70,5 +75,6 @@
         }
     });
 </script>
+@endif
 
 @endsection

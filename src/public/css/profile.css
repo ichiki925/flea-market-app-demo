@@ -62,9 +62,18 @@
     text-decoration: none;
 }
 
-
 .file-label input[type="file"] {
     display: none;
+}
+
+.demo-notice {
+    padding: 12px;
+    background-color: #fff3cd;
+    border: 1px solid #ffc107;
+    border-radius: 5px;
+    color: #856404;
+    font-size: 14px;
+    text-align: center;
 }
 
 .form-group {
@@ -104,4 +113,35 @@
 
 .btn-submit:hover {
     background-color: #ff4c4c;
+}
+
+/* スマホ用レスポンシブ対応 */
+@media (max-width: 767px) {
+    .profile-image {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .profile-preview {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        flex-shrink: 0;
+    }
+
+    .demo-notice {
+        max-width: 100%;
+        font-size: 13px;
+    }
+
+    .form-group input {
+        font-size: 16px;
+        /* スマホでズームを防ぐ */
+    }
+
+    .btn-submit {
+        font-size: 16px;
+        padding: 12px;
+    }
 }
