@@ -80,10 +80,17 @@
                             @endif
 
 
-                            <label class="image-upload">
-                                画像を追加
-                                <input type="file" name="image" accept="image/*">
-                            </label>
+                            @if(config('app.demo_mode', false))
+                                <label class="image-upload disabled" onclick="alert('※ 体験版では画像のアップロードはできません')">
+                                    画像を追加
+                                    <input type="file" name="image" accept="image/*" disabled style="display: none;">
+                                </label>
+                            @else
+                                <label class="image-upload">
+                                    画像を追加
+                                    <input type="file" name="image" accept="image/*">
+                                </label>
+                            @endif
 
                             <button type="submit" class="send-button">
                                 <img src="{{ asset('img/send-icon.png') }}" alt="更新" class="send-icon">
@@ -132,10 +139,17 @@
         <form class="chat-form" method="POST" action="{{ route('chat.send', $item->id) }}" enctype="multipart/form-data">
             @csrf
             <input type="text" name="message" placeholder="取引メッセージを記入してください" value="{{ session('message_input', old('message')) }}">
-            <label class="image-upload">
-                画像を追加
-                <input type="file" name="image" accept="image/*">
-            </label>
+            @if(config('app.demo_mode', false))
+                <label class="image-upload disabled" onclick="alert('※ 体験版では画像のアップロードはできません')">
+                    画像を追加
+                    <input type="file" name="image" accept="image/*" disabled style="display: none;">
+                </label>
+            @else
+                <label class="image-upload">
+                    画像を追加
+                    <input type="file" name="image" accept="image/*">
+                </label>
+            @endif
             <button type="submit" class="send-button">
                 <img src="{{ asset('img/send-icon.png') }}" alt="送信" class="send-icon">
             </button>
