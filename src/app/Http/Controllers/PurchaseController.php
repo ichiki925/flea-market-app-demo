@@ -44,13 +44,23 @@ class PurchaseController extends Controller
 
         $paymentMethod = $request->input('payment_method');
 
+        if (!$paymentMethod || !in_array($paymentMethod, ['カード支払い', 'コンビニ払い'])) {
+            return back()->withErrors(['payment_method' => '支払い方法を選択してください。']);
+        }
+
+        // 体験版モードの場合
+        if (config('app.demo_mode')) {
+            return redirect()->route('mypage')
+                ->with('demo_message', '※体験版では実際の購入処理は実行されません。本番環境では、ここで決済処理が行われ、商品が「購入した商品」タブに表示されます。');
+        }
+
+        // 以下、通常の決済処理
         if ($paymentMethod === 'カード支払い') {
             $stripePaymentMethod = 'card';
         } elseif ($paymentMethod === 'コンビニ払い') {
             $stripePaymentMethod = 'konbini';
-        } else {
-            return back()->withErrors(['payment_method' => '支払い方法を選択してください。']);
         }
+
 
         Stripe::setApiKey(env('STRIPE_SECRET_KEY'));
 

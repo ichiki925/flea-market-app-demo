@@ -6,6 +6,11 @@
 
 @section('content')
 <div class="profile-container">
+    @if(session('demo_message'))
+        <div class="demo-alert">
+            {{ session('demo_message') }}
+        </div>
+    @endif
 
     <div class="profile-header">
         <div class="image-preview">

@@ -14,6 +14,18 @@
 
 }
 
+.demo-alert {
+    padding: 15px;
+    background-color: #fff3cd;
+    border: 1px solid #ffc107;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    color: #856404;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
 
 
 .image-preview {
@@ -195,30 +207,93 @@ a {
 }
 
 
-@media (max-width: 768px) {
+/* スマホ用レスポンシブ対応 */
+@media (max-width: 767px) {
+    .profile-container {
+        padding: 15px;
+    }
+
     .profile-header {
-        margin-top: 50px;
-        display: flex;
+        flex-direction: column;
         align-items: center;
-        justify-content: space-between;
-        max-width: 600px;
-        margin-left: auto;
-        margin-right: auto;
-        gap: 20px;
-        margin-bottom: 24px;
-        }
+        text-align: center;
+        gap: 15px;
+        margin-top: 20px;
+    }
 
     .image-preview {
-        width: 80px;
-        height: 80px;
+        width: 100px;
+        height: 100px;
+    }
+
+    .profile-preview {
+        width: 100px;
+        height: 100px;
+    }
+
+    .user-info {
+        width: 100%;
+        text-align: center;
     }
 
     .user-name {
-        font-size: 18px;
+        font-size: 20px;
+        word-break: keep-all;
+        white-space: nowrap;
+        margin: 0;
+    }
+
+    .star-rating {
+        justify-content: center;
+        margin-top: 8px;
     }
 
     .file-label {
+        width: 100%;
+        max-width: 200px;
+    }
+
+    .tabs-container {
+        margin: 20px 0;
+        width: 100%;
+    }
+
+    .tabs {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 5px;
+        width: 100%;
+        margin-left: 0 !important;
+        /* 重要：左マージンをリセット */
+        padding: 10px 0;
+    }
+
+    .tab-link {
         font-size: 12px;
-        padding: 4px 12px;
+        padding: 10px 5px;
+        flex: 1;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    .grid-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .item-name {
+        font-size: 13px;
+    }
+
+    .demo-alert {
+        font-size: 13px;
+        padding: 15px;
+        margin: 15px 0;
+        line-height: 1.6;
+    }
+
+    .demo-alert::before {
+        font-size: 16px;
     }
 }

@@ -128,23 +128,26 @@ body {
 
     .header .nav {
         flex: 0 0 auto;
-            /* ここは縮まない領域に */
-            display: flex;
-            gap: 16px;
-            white-space: nowrap;
+        display: flex;
+        gap: 16px;
+        white-space: nowrap;
+        align-items: center;
     }
 
     #logout-form button {
         font-size: 12px;
+        line-height: 1.2;
     }
 
     .header .nav a {
         font-size: 12px;
+        line-height: 1.2;
     }
 
     .header .nav .sell-btn {
         padding: 5px 8px;
         font-size: 12px;
+        line-height: 1.2;
     }
 
     .header .nav a,
@@ -168,7 +171,6 @@ body {
     .header .search-form input {
         width: 100%;
     }
-
 }
 
 @media (max-width: 767px) {
