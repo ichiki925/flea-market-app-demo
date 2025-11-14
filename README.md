@@ -1,51 +1,104 @@
 # フリマアプリ
 
-## デモ機能について
+個人間で商品を売買できるフリマアプリケーション。出品・購入・チャット・レビュー機能を実装しています。
 
-このデモ版では以下の機能を体験できます：
+## デモサイト
 
-### ✅ 体験可能
+> **準備中**
+> デプロイ後、こちらにURLを記載します。
+
+## テストアカウント
+
+| ユーザー名 | メールアドレス | パスワード |
+|---|---|---|
+| テストユーザー1 | test1@example.com | password1 |
+| テストユーザー2 | test2@example.com | password2 |
+| 未出品ユーザー | noitems@example.com | password3 |
+
+## 使用技術
+
+- **バックエンド**: PHP 7.4.9 / Laravel 8.x
+- **データベース**: MySQL 8.0
+- **認証**: Laravel Fortify（メール認証）
+- **画像保存**: Laravel Storage
+- **メール送信**: MailHog（開発環境）
+- **決済**: Stripe API
+- **Webサーバー**: Nginx
+- **インフラ**: Docker / Docker Compose
+
+## 主な機能
+
+### デモ版で体験可能
 - 商品閲覧・検索
 - 商品詳細表示
-- Stripe決済（テストモード）
 - お気に入り登録
 - コメント投稿
-- チャット機能
+- チャット機能（テキストメッセージのみ）
+
+### デモ版では無効化
+- 商品出品
+- Stripe決済
 - 評価機能
+- 画像アップロード（チャット・プロフィール）
 
-### ❌ 無効化
-- 商品出品（実装コードはGitHubで確認可能）
+※実装コードは本リポジトリで確認できます
 
-### 🔄 自動リセット
+### 自動リセット機能
 デモログインするたびに、以下がリセットされます：
 - チャットメッセージ
-- 評価データ
 - コメント
 - お気に入り
 
 毎回クリーンな状態で体験できます。
 
-## 環境構築
-**Dockerビルド**
-1. `git clone git@github.com:ichiki925/flea-market-app.git`
-2. DockerDesktopアプリを立ち上げる
-3. `docker-compose up -d --build`
+## ER図
 
-> *MacのM1・M2・M3チップのPCの場合、`no matching manifest for linux/arm64/v8 in the manifest list entries`のメッセージが表示されビルドができないことがあります。
-エラーが発生する場合は、docker-compose.ymlファイルの「mysql」内に「platform」の項目を追加で記載してください*
-``` yaml
-mysql:
-  platform: linux/x86_64  # ← この行を追加
-  image: mysql:8.0
-  environment:
+![ER図](diagram.png)
+
+---
+
+## 開発者向け情報
+
+### 環境構築
+
+#### 1. リポジトリのクローン
+```bash
+git clone git@github.com:ichiki925/flea-market-app-demo.git
+cd flea-market-app-demo
 ```
 
-**Laravel環境構築**
-1. `docker-compose exec php bash`
-2. `composer install`
-3. 「.env.example」ファイルを 「.env」ファイルに命名を変更。または、新しく.envファイルを作成
-4. .envに以下の環境変数を追加
-``` text
+#### 2. Dockerのビルドと起動
+```bash
+docker-compose up -d --build
+```
+
+> **M1/M2/M3 Macの場合**
+> `no matching manifest for linux/arm64/v8` エラーが出る場合は、`docker-compose.yml` の `mysql` セクションに以下を追加してください：
+> ```yaml
+> mysql:
+>   platform: linux/x86_64  # この行を追加
+>   image: mysql:8.0
+> ```
+
+#### 3. Laravel環境構築
+
+コンテナに入る：
+```bash
+docker-compose exec php bash
+```
+
+パッケージのインストール：
+```bash
+composer install
+```
+
+環境変数ファイルの作成：
+```bash
+cp .env.example .env
+```
+
+`.env` ファイルに以下を設定：
+```env
 DB_CONNECTION=mysql
 DB_HOST=mysql
 DB_PORT=3306
@@ -60,31 +113,55 @@ MAIL_USERNAME=null
 MAIL_PASSWORD=null
 MAIL_ENCRYPTION=null
 MAIL_FROM_ADDRESS=no-reply@example.com
-MAIL_FROM_NAME="フリマアプリ"
+MAIL_FROM_NAME="フリマアプリデモ"
 ```
-5. アプリケーションキーの作成
-``` bash
+
+アプリケーションキーの生成：
+```bash
 php artisan key:generate
 ```
 
-6. マイグレーションの実行
-``` bash
+マイグレーションとシーディングの実行：
+```bash
 php artisan migrate
-```
-
-7. シーディングの実行
-``` bash
 php artisan db:seed
 ```
 
-## メール認証について（開発環境）
+ストレージリンクの作成：
+```bash
+php artisan storage:link
+```
 
-本アプリケーションでは、開発環境でのメール送信確認のために **MailHog** を使用しています。
+#### 4. アクセス
 
-### 🔧 MailHogの設定方法
+- アプリケーション: http://localhost/
+- phpMyAdmin: http://localhost:8080/
+- MailHog: http://localhost:8025/
 
-Docker を使用している場合は、`docker-compose.yml` に MailHog のサービスが定義されています。
-``` yaml
+### テストの実行
+
+テスト用データベースの作成：
+```bash
+docker-compose exec mysql bash
+mysql -u root -p
+CREATE DATABASE demo_test;
+exit
+exit
+```
+
+テストの実行：
+```bash
+docker-compose exec php bash
+php artisan migrate:fresh --env=testing
+./vendor/bin/phpunit
+```
+
+### 技術的な補足
+
+#### メール認証
+開発環境では **MailHog** を使用しています。`docker-compose.yml` に定義されています。
+
+```yaml
 mailhog:
   image: mailhog/mailhog
   container_name: mailhog
@@ -94,77 +171,46 @@ mailhog:
     - "8025:8025"
 ```
 
-## Stripe決済について（テストモード）
+#### Stripe決済
+デモサイトでは決済機能を無効化しています。実装コードは本リポジトリで確認できます。
 
-**このデモでは、Stripeのテストモードを使用しています。**
-実際の決済は発生しません。
-
-### 決済方法
-- **カード支払い**: Stripeのテスト決済画面に遷移します
-- **コンビニ支払い**: レシート印刷画面に遷移します（実際の支払いは発生しません）
-
-通常の画面遷移をテストする場合は、**カード支払いを選択してください。**
-
-### テスト用カード番号
-- カード番号: `4242 4242 4242 4242`
-- 有効期限: 任意の未来の日付（例: 12/34）
-- CVC: 任意の3桁（例: 123）
-- 郵便番号: 任意（例: 123-4567）
-
-
-## 画像ファイルの準備（画像を `storage` にコピーする場合）
-
-商品画像などを `storage/app/public/img` に配置するには、
-あらかじめ `public/img/copy_storage_img` という一時フォルダに画像を入れておき、以下のコマンドで移動します。
+#### 画像ストレージ
+商品画像は `storage/app/public/img` に保存されます。初期画像を配置する場合：
 
 ```bash
 mkdir -p ./src/storage/app/public/img
 mv ./src/public/img/copy_storage_img/*.jpg ./src/storage/app/public/img
-
 php artisan storage:link
 ```
 
+---
 
-## テストアカウント
-name: テストユーザー1
-email: test1@example.com
-password: password1
--------------------------
-name: テストユーザー2
-email: test2@example.com
-password: password2
--------------------------
-name: 未出品ユーザー
-email: noitems@example.com
-password: password3
--------------------------
+## 機能詳細
 
+### ユーザー機能
+- 会員登録・ログイン（メール認証）
+- 商品の出品（画像・カテゴリー・コンディション）
+- 商品の検索・閲覧
+- いいね機能（マイリスト）
+- コメント機能
+- 商品購入（住所入力・支払い方法選択）
+- 取引チャット（画像送信・編集・削除）
+- プロフィール編集（画像・住所）
+- マイページ（出品商品・購入商品・取引中）
+- レビュー機能（5段階評価）
 
-## PHPUnitを利用したテストについて
-以下のコマンド:
-```
-docker-compose exec mysql bash
-mysql -u root -p
-CREATE DATABASE demo_test;
-exit
-exit
+### 決済機能
+- Stripe連携（カード決済）
+- コンビニ決済対応
 
-docker-compose exec php bash
-php artisan migrate:fresh --env=testing
-./vendor/bin/phpunit
-```
+### こだわりポイント
+- 日本語対応のバリデーション（ひらがな・カタカナ・漢字）
+- レスポンシブ対応（スマホ・タブレット）
+- デモログイン・自動リセット機能
+- PHPUnitによるテスト実装（58テスト）
 
+---
 
-## 使用技術(実行環境)
-- PHP8.3.0
-- Laravel8.83.27
-- MySQL8.0
+## ライセンス
 
-## ER図
-![alt](diagram.png)
-
-
-
-## URL
-- 開発環境：http://localhost/
-- phpMyAdmin：http://localhost:8080/
+このプロジェクトはポートフォリオ用途で作成されました。
