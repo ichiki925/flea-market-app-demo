@@ -183,7 +183,7 @@ class DemoDataSeeder extends Seeder
             DB::table('comments')->where('item_id', $item->id)
                 ->where('user_id', $buyers[0]->id)
                 ->delete();
-            
+
             DB::table('comments')->insert([
                 'item_id' => $item->id,
                 'user_id' => $buyers[0]->id,
