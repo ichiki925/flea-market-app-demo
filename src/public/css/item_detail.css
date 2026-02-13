@@ -219,19 +219,13 @@
     margin-top: 5px;
 }
 
-@media (max-width: 850px) {
-    .item-detail {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        padding: 20px;
-        max-width: 80%;
-        margin: 50px auto;
-        }
+@media (max-width: 1024px) and (min-width: 768px) {
     .item-detail {
         flex-direction: column;
         align-items: center;
         gap: 30px;
+        max-width: 80%;
+        margin: 30px auto;
     }
 
     .item-detail__left,
@@ -241,12 +235,35 @@
     }
 
     .item-detail__image {
-        max-width: 60%;
+        max-width: 70%;
     }
 
     .price {
         font-size: 20px;
     }
+}
 
+@media (max-width: 767px) {
+    .item-detail {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+        padding: 20px;
+        max-width: 95%;
+        margin: 20px auto;
+    }
 
+    .item-detail__left,
+    .item-detail__right {
+        margin: 0;
+        width: 100%;
+    }
+
+    .item-detail__image {
+        max-width: 100%;
+    }
+
+    .price {
+        font-size: 20px;
+    }
 }

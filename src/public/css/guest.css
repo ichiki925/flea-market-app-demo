@@ -100,34 +100,56 @@ body {
 /* タブレット用 */
 @media (max-width: 1024px) and (min-width: 768px) {
     .header {
+        flex-direction: row;
         height: auto;
-        padding: 5px;
+        padding: 8px 12px;
+    }
+
+    .header .container {
+        gap: 16px;
+    }
+
+    .header .logo {
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
     }
 
     .header .logo img {
-        max-height: 23px;
+        max-height: 24px;
+        height: auto;
+        max-width: 100%;
     }
 
-    .search-form input {
+    .header .search-form {
+        flex: 1 1 320px;
+        min-width: 180px;
+    }
+
+    .header .search-form input {
         width: 100%;
     }
 
     .header .nav {
-        justify-content: flex-end;
-        gap: 10px;
+        flex: 0 0 auto;
+        display: flex;
+        gap: 16px;
+        white-space: nowrap;
+        align-items: center;
     }
 
-    #logout-form button {
-        font-size: 13px;
-    }
-
-    .nav a {
-        font-size: 13px;
+    .nav a,
+    #logout-form button,
+    .nav .sell-btn {
+        font-size: 12px;
+        line-height: 1.2;
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
     }
 
     .nav .sell-btn {
         padding: 5px 8px;
-        font-size: 13px;
     }
 }
 
@@ -135,51 +157,52 @@ body {
 @media (max-width: 767px) {
     .header {
         height: auto;
-        padding: 10px;
+        padding: 8px 12px;
     }
 
     .header .container {
-        flex-direction: column;
-        gap: 10px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+            "logo nav"
+            "search search";
+        align-items: center;
+        gap: 8px 12px;
     }
 
     .header .logo {
-        flex: none;
-        width: 100%;
-        text-align: center;
-    }
-
-    .header .logo img {
-        max-height: 25px;
-    }
-
-    .header .search-form {
-        flex: none;
-        width: 100%;
-    }
-
-    .search-form input {
-        font-size: 14px;
-        padding: 6px;
+        grid-area: logo;
+        display: flex;
+        align-items: center;
     }
 
     .header .nav {
-        flex: none;
-        width: 100%;
-        justify-content: center;
-        gap: 15px;
+        grid-area: nav;
+        display: flex;
+        gap: 8px;
+        align-items: center;
     }
 
-    #logout-form button {
-        font-size: 14px;
+    .header .search-form {
+        grid-area: search;
+        width: 100%;
+    }
+
+    .header .search-form input {
+        width: 100%;
+        font-size: 12px;
+    }
+
+    .header .logo img {
+        max-height: 28px;
     }
 
     .nav a {
-        font-size: 14px;
+        font-size: 12px;
     }
 
     .nav .sell-btn {
-        padding: 4px 12px;
-        font-size: 14px;
+        padding: 4px 10px;
+        font-size: 12px;
     }
 }

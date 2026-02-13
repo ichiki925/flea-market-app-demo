@@ -48,7 +48,7 @@ body {
 }
 
 .header .logo img {
-    max-height: 30px;
+    max-height: 40px;
     height: auto;
     max-width: 100%;
 }
@@ -99,7 +99,7 @@ body {
 
 @media (max-width: 1024px) and (min-width: 768px) {
     .header .logo img {
-            max-height: 23px;
+            max-height: 24px;
             height: auto;
             max-width: 100%;
         }
@@ -107,7 +107,7 @@ body {
     .header {
         flex-direction: row;
         height: auto;
-        padding: 5px;
+        padding: 8px 12px;
     }
 
     .header .container {
@@ -115,7 +115,7 @@ body {
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
-        gap: 10px;
+        gap: 16px;
     }
 
     .header .search-form {
@@ -161,6 +161,8 @@ body {
 
     .header .logo {
         flex: 0 0 auto;
+        display: flex;
+        align-items: center;
     }
 
     .header .search-form {
@@ -211,7 +213,7 @@ body {
     }
 
     .header .logo img {
-        max-height: 22px;
+        max-height: 28px;
     }
 
     .header .nav a,
