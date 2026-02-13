@@ -101,7 +101,7 @@
 }
 
 .btn-submit {
-    background-color: #ff6b6b;
+    background-color: #A0522D;
     color: white;
     padding: 10px;
     border: none;
@@ -112,7 +112,7 @@
 }
 
 .btn-submit:hover {
-    background-color: #ff4c4c;
+    background-color: #753c21;
 }
 
 /* スマホ用レスポンシブ対応 */
